@@ -10,12 +10,25 @@ export type ReferralOverview = {
   companies?: unknown[];
 };
 
+export type HRConnectionImportRow = {
+  hrName: string;
+  position?: string;
+  hrEmail: string;
+  hrMobileNo: string;
+  companyName: string;
+  companyCareerPageUrl: string;
+};
+
 export const getReferralOverview = async (): Promise<ReferralOverview> => {
   const overview = await axiosClient.get<ReferralOverview>(ADMIN_REFERRALS_API);
 
   // axiosClient's response interceptor returns the payload rather than AxiosResponse.
   return overview as unknown as ReferralOverview;
 };
+export const getHRConnections = () =>
+  axiosClient.get("/api/admin/referrals/connections");
+export const replaceHRConnections = (connections: HRConnectionImportRow[]) =>
+  axiosClient.put("/api/admin/referrals/connections", connections);
 export const createReferralContact = (payload: Record<string, unknown>) =>
   axiosClient.post(`${ADMIN_REFERRALS_API}/contacts`, payload);
 export const createReferralOpening = (payload: Record<string, unknown>) =>

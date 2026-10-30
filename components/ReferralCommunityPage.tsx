@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { Button, Input, Select, Toggle } from "./UI";
+import { HRConnectionsPage } from "./HRConnectionsPage";
 import {
   createReferralContact,
   createReferralOpening,
@@ -32,7 +33,7 @@ import {
 } from "../api/adminReferralApi";
 import type { ReferralOverview } from "../api/adminReferralApi";
 
-type Tab = "openings" | "requests" | "contacts" | "visibility";
+type Tab = "openings" | "requests" | "contacts" | "visibility" | "connections";
 type Overview = ReferralOverview;
 const emptyContact = {
   fullName: "",
@@ -849,7 +850,7 @@ export const ReferralCommunityPage = () => {
     }
   };
   const stats = data.stats || {};
-  const tabs: { id: Tab; text: string; count: number }[] = [
+  const tabs: { id: Tab; text: string; count?: number }[] = [
     {
       id: "openings",
       text: "Exclusive openings",
@@ -870,6 +871,10 @@ export const ReferralCommunityPage = () => {
       text: "Portal visibility",
       count: data.companies?.length || 0,
     },
+    {
+      id: "connections",
+      text: "HR Connections",
+    },
   ];
   return (
     <div className="animate-fadeIn">
@@ -884,7 +889,7 @@ export const ReferralCommunityPage = () => {
             and portal access.
           </p>
         </div>
-        <div className="flex gap-3">
+        {tab !== "connections" && <div className="flex gap-3">
           <Button
             variant="secondary"
             onClick={() => setContactOpen(true)}
@@ -902,7 +907,7 @@ export const ReferralCommunityPage = () => {
           >
             Add Referral Opening
           </Button>
-        </div>
+        </div>}
       </div>
       {error && (
         <div className="mb-4 flex items-center justify-between rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
@@ -910,7 +915,7 @@ export const ReferralCommunityPage = () => {
           <button onClick={() => setError("")}>×</button>
         </div>
       )}
-      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-6">
+      {tab !== "connections" && <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-6">
         {[
           ["Community members", stats.communityMembers, "text-white"],
           ["Live openings", stats.liveOpenings, "text-violet-400"],
@@ -931,7 +936,7 @@ export const ReferralCommunityPage = () => {
             </p>
           </div>
         ))}
-      </div>
+      </div>}
       <div className="mb-6 flex overflow-x-auto border-b border-slate-800">
         {tabs.map((item) => (
           <button
@@ -940,9 +945,11 @@ export const ReferralCommunityPage = () => {
             className={`whitespace-nowrap px-4 py-3 text-sm font-medium ${tab === item.id ? "border-b-2 border-neon-green text-neon-green" : "text-slate-400 hover:text-white"}`}
           >
             {item.text}{" "}
-            <span className="ml-1 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px]">
-              {item.count}
-            </span>
+            {item.count !== undefined && (
+              <span className="ml-1 rounded-full bg-slate-800 px-1.5 py-0.5 text-[10px]">
+                {item.count}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -952,7 +959,7 @@ export const ReferralCommunityPage = () => {
           Loading referral data…
         </div>
       ) : (
-        <Content
+        tab === "connections" ? <HRConnectionsPage /> : <Content
           tab={tab}
           data={data}
           onStatus={changeRequest}
