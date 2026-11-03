@@ -5,6 +5,8 @@ import { JobTable } from "./components/JobTable";
 import { DiscoveryCallEnquiryTable } from "./components/DiscoveryCallEnquiryTable";
 import { AiEngineerAcceleratorEnquiryTable } from "./components/AiEngineerAcceleratorEnquiryTable";
 import { CareerAuditBookingTable } from "./components/CareerAuditBookingTable";
+import { ServiceInquiryTable } from "./components/ServiceInquiryTable";
+import { PythonGenAiEnquiryTable } from "./components/PythonGenAiEnquiryTable";
 import { ReferralCommunityPage } from "./components/ReferralCommunityPage";
 import { Card, Button, Input } from "./components/UI";
 import { UserFormModal } from "./components/UserFormModal";
@@ -861,6 +863,66 @@ const handleTogglePremium = async (user: User, value: boolean) => {
             </div>
 
             <AiEngineerAcceleratorEnquiryTable />
+          </div>
+        )}
+
+        {view === "remote-jobs-inquiries" && (
+          <div className="animate-fadeIn">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-white">Global Remote Jobs 1:1 Mentorship Inquiries</h1>
+              <p className="text-sm text-slate-500">
+                Global Remote Jobs mentorship submissions and uploaded resumes
+              </p>
+            </div>
+            <ServiceInquiryTable serviceIds={["remote-jobs"]} />
+          </div>
+        )}
+
+        {view === "linkedin-cv-inquiries" && (
+          <div className="animate-fadeIn">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-white">Resume &amp; LinkedIn Inquiries</h1>
+              <p className="text-sm text-slate-500">
+                Resume and LinkedIn profile review requests with uploaded CVs
+              </p>
+            </div>
+            <ServiceInquiryTable serviceIds={["linkedin-cv"]} />
+          </div>
+        )}
+
+        {view === "product-referral-inquiries" && (
+          <div className="animate-fadeIn">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-white">Product Referral 1:1 Review Inquiries</h1>
+              <p className="text-sm text-slate-500">
+                Product referral requests, target role details, and submitted resumes
+              </p>
+            </div>
+            <ServiceInquiryTable serviceIds={["product-referrals"]} />
+          </div>
+        )}
+
+        {view === "interview-prep-inquiries" && (
+          <div className="animate-fadeIn">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-white">Interview Prep 1:1 Mentorship Inquiries</h1>
+              <p className="text-sm text-slate-500">
+                Interview preparation requests, candidate details, and submitted resumes
+              </p>
+            </div>
+            <ServiceInquiryTable serviceIds={["interview-kit"]} />
+          </div>
+        )}
+
+        {view === "python-genai-enquiries" && (
+          <div className="animate-fadeIn">
+            <div className="mb-6">
+              <h1 className="text-2xl font-bold text-white">Python + GenAI Applications</h1>
+              <p className="text-sm text-slate-500">
+                Applications, candidate details, and submitted resumes
+              </p>
+            </div>
+            <PythonGenAiEnquiryTable />
           </div>
         )}
 

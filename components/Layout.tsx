@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, LayoutDashboard, Users, UserPlus, LogOut, ShieldCheck, Briefcase, Phone, GraduationCap, CalendarCheck, Star } from 'lucide-react';
+import { Menu, X, LayoutDashboard, Users, UserPlus, LogOut, ShieldCheck, Briefcase, Phone, GraduationCap, CalendarCheck, Star, MessageSquareText, Cpu } from 'lucide-react';
 import { ViewState } from '../types';
 
 interface LayoutProps {
@@ -20,6 +20,11 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentView, onChangeV
     { id: 'referral-community', label: 'Referral Community', icon: Star },
     { id: 'discovery-call-enquiries', label: 'Discovery Call Forms', icon: Phone },
     { id: 'ai-engineer-accelerator-enquiries', label: 'AI Accelerator Forms', icon: GraduationCap },
+    { id: 'python-genai-enquiries', label: 'Python + GenAI Applications', icon: Cpu },
+    { id: 'remote-jobs-inquiries', label: 'Global Remote Jobs Inquiries', icon: MessageSquareText },
+    { id: 'linkedin-cv-inquiries', label: 'Resume & LinkedIn Inquiries', icon: MessageSquareText },
+    { id: 'product-referral-inquiries', label: 'Product Referral Inquiries', icon: MessageSquareText },
+    { id: 'interview-prep-inquiries', label: 'Interview Prep Inquiries', icon: MessageSquareText },
     { id: 'career-audit-bookings', label: 'Career Audit Bookings', icon: CalendarCheck },
   ];
 
@@ -55,15 +60,15 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentView, onChangeV
                   onChangeView(item.id as ViewState);
                   setIsSidebarOpen(false);
                 }}
-              className={`w-full flex items-center px-4 py-3 text-sm font-medium rounded-lg border transition-all duration-200 group
+              className={`w-full flex items-center gap-3 px-3 py-3 text-left text-sm font-medium rounded-lg border transition-all duration-200 group
                   ${currentView === item.id 
                     ? 'bg-neon-green/10 text-neon-green shadow-[0_0_10px_rgba(74,222,128,0.1)] border border-neon-green/20' 
                     : 'border-transparent text-slate-400 hover:bg-slate-900 hover:text-white hover:border-slate-800'
                   }
                 `}
               >
-                <item.icon size={18} className={`mr-3 ${currentView === item.id ? 'text-neon-green' : 'text-slate-500 group-hover:text-white'}`} />
-                {item.label}
+                <item.icon size={18} className={`shrink-0 ${currentView === item.id ? 'text-neon-green' : 'text-slate-500 group-hover:text-white'}`} />
+                <span className="min-w-0 flex-1 text-left leading-5">{item.label}</span>
               </button>
             ))}
           </nav>

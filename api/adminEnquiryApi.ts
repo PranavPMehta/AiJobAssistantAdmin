@@ -3,10 +3,16 @@ import {
   AiEngineerAcceleratorEnquiry,
   CareerAuditBooking,
   DiscoveryCallEnquiry,
+  PythonGenAiEnquiry,
+  ServiceInquiry,
 } from "../types";
 
 const getEnquiriesFromResponse = <T>(res: unknown): T[] => {
   if (Array.isArray(res)) return res as T[];
+  if (Array.isArray((res as any)?.inquiries)) return (res as any).inquiries;
+  if (Array.isArray((res as any)?.data?.inquiries)) {
+    return (res as any).data.inquiries;
+  }
   if (Array.isArray((res as any)?.enquiries)) return (res as any).enquiries;
   if (Array.isArray((res as any)?.data?.enquiries)) {
     return (res as any).data.enquiries;
@@ -68,6 +74,38 @@ export const deleteAiEngineerAcceleratorEnquiry = async (
   enquiryId: string
 ): Promise<void> => {
   await axiosClient.delete(`/api/admin/enquiries/ai-engineer-accelerator/${enquiryId}`);
+};
+
+export const getPythonGenAiEnquiries = async (): Promise<PythonGenAiEnquiry[]> => {
+  const res = await axiosClient.get("/api/admin/enquiries/python-genai");
+  return getEnquiriesFromResponse<PythonGenAiEnquiry>(res);
+};
+
+export const deletePythonGenAiEnquiry = async (enquiryId: string): Promise<void> => {
+  await axiosClient.delete(`/api/admin/enquiries/python-genai/${enquiryId}`);
+};
+
+export const downloadPythonGenAiResume = async (enquiryId: string): Promise<Blob> => {
+  return axiosClient.get(`/api/admin/enquiries/python-genai/${enquiryId}/resume`, {
+    responseType: "blob",
+  });
+};
+
+export const getServiceInquiries = async (): Promise<ServiceInquiry[]> => {
+  const res = await axiosClient.get("/api/admin/services/inquiries");
+  return getEnquiriesFromResponse<ServiceInquiry>(res);
+};
+
+export const deleteServiceInquiry = async (inquiryId: string): Promise<void> => {
+  await axiosClient.delete(`/api/admin/services/inquiries/${inquiryId}`);
+};
+
+export const downloadServiceInquiryResume = async (
+  inquiryId: string
+): Promise<Blob> => {
+  return axiosClient.get(`/api/admin/services/inquiries/${inquiryId}/resume`, {
+    responseType: "blob",
+  });
 };
 
 export const getCareerAuditBookings = async (): Promise<CareerAuditBooking[]> => {
