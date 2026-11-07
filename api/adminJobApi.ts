@@ -16,9 +16,10 @@ const mapJobToApi = (data: any) => {
           emailOrLinkedIn: conn?.emailOrLinkedIn || conn?.contact || conn?.linkedin || "",
           email: conn?.email || "",
           mobileNumber: conn?.mobileNumber || conn?.mobile || conn?.mobilenumber || "",
+          careerPageUrl: conn?.careerPageUrl || conn?.career_page_url || conn?.companyCareerPageUrl || "",
         }))
         .filter((conn: any) =>
-          conn.name || conn.title || conn.emailOrLinkedIn || conn.email || conn.mobileNumber
+          conn.name || conn.title || conn.emailOrLinkedIn || conn.email || conn.mobileNumber || conn.careerPageUrl
         )
     : [];
 

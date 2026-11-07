@@ -11,6 +11,7 @@ interface Connection {
   emailOrLinkedIn: string;
   email: string;
   mobileNumber: string;
+  careerPageUrl?: string;
   contact?: string;
 }
 
@@ -76,6 +77,7 @@ export const JobFormModal: React.FC<Props> = ({
           emailOrLinkedIn: conn.emailOrLinkedIn || conn.contact || conn.linkedin || conn.linkedIn || conn.url || "",
           email: conn.email || conn.email_address || conn.email_id || "",
           mobileNumber: conn.mobileNumber || conn.mobile || conn.mobile_number || conn.mobilenumber || conn.phone || "",
+          careerPageUrl: conn.careerPageUrl || conn.career_page_url || conn.companyCareerPageUrl || "",
         })),
         resume: job.resume || "",
         proofs: job.proofs || []
@@ -144,7 +146,7 @@ export const JobFormModal: React.FC<Props> = ({
         ...form,
         connections: [
           ...form.connections,
-          { name: "", title: "", emailOrLinkedIn: "", email: "", mobileNumber: "" }
+          { name: "", title: "", emailOrLinkedIn: "", email: "", mobileNumber: "", careerPageUrl: "" }
         ]
       });
 
@@ -430,7 +432,7 @@ export const JobFormModal: React.FC<Props> = ({
                     className="grid grid-cols-12 gap-2 bg-surface-main p-2 rounded-lg border border-slate-800"
                   >
 
-                    <div className="col-span-12 md:col-span-3">
+                    <div className="col-span-12 md:col-span-2">
                       <Input
                         placeholder="Name"
                         value={conn.name || ""}
@@ -440,7 +442,7 @@ export const JobFormModal: React.FC<Props> = ({
                       />
                     </div>
 
-                    <div className="col-span-12 md:col-span-3">
+                    <div className="col-span-12 md:col-span-2">
                       <Input
                         placeholder="Title / Position"
                         value={conn.title || ""}
@@ -470,12 +472,23 @@ export const JobFormModal: React.FC<Props> = ({
                       />
                     </div>
 
-                    <div className="col-span-10 md:col-span-1">
+                    <div className="col-span-12 md:col-span-1">
                       <Input
                         placeholder="Mobile Number"
                         value={conn.mobileNumber || ""}
                         onChange={(e) =>
                           updateConnection(i, "mobileNumber", e.target.value)
+                        }
+                      />
+                    </div>
+
+                    <div className="col-span-10 md:col-span-2">
+                      <Input
+                        placeholder="Career page URL"
+                        type="url"
+                        value={conn.careerPageUrl || ""}
+                        onChange={(e) =>
+                          updateConnection(i, "careerPageUrl", e.target.value)
                         }
                       />
                     </div>

@@ -48,9 +48,10 @@ const normalizeConnections = (value: any) => {
       emailOrLinkedIn: conn?.emailOrLinkedIn ?? conn?.contact ?? conn?.linkedin ?? conn?.linkedIn ?? conn?.url ?? "",
       email: conn?.email ?? conn?.email_address ?? conn?.email_id ?? "",
       mobileNumber: conn?.mobileNumber ?? conn?.mobile ?? conn?.mobile_number ?? conn?.mobilenumber ?? conn?.phone ?? "",
+      careerPageUrl: conn?.careerPageUrl ?? conn?.career_page_url ?? conn?.companyCareerPageUrl ?? "",
     }))
     .filter((conn: any) =>
-      conn.name || conn.title || conn.emailOrLinkedIn || conn.email || conn.mobileNumber
+      conn.name || conn.title || conn.emailOrLinkedIn || conn.email || conn.mobileNumber || conn.careerPageUrl
     );
 };
 

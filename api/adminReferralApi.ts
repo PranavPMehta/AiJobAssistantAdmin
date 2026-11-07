@@ -10,13 +10,16 @@ export type ReferralOverview = {
   companies?: unknown[];
 };
 
-export type HRConnectionImportRow = {
+export type JobHRConnection = {
+  id: string;
+  jobId: string;
+  connectionIndex: number;
   hrName: string;
-  position?: string;
+  position: string;
   hrEmail: string;
   hrMobileNo: string;
   companyName: string;
-  companyCareerPageUrl: string;
+  careerPageUrl: string;
 };
 
 export const getReferralOverview = async (): Promise<ReferralOverview> => {
@@ -27,8 +30,19 @@ export const getReferralOverview = async (): Promise<ReferralOverview> => {
 };
 export const getHRConnections = () =>
   axiosClient.get("/api/admin/referrals/connections");
-export const replaceHRConnections = (connections: HRConnectionImportRow[]) =>
-  axiosClient.put("/api/admin/referrals/connections", connections);
+export const updateHRConnection = (
+  connection: Pick<JobHRConnection, "jobId" | "connectionIndex">,
+  payload: Pick<JobHRConnection, "hrName" | "position" | "hrEmail" | "hrMobileNo" | "careerPageUrl">,
+) => axiosClient.patch(
+  `/api/admin/referrals/connections/${connection.jobId}/${connection.connectionIndex}`,
+  {
+    name: payload.hrName,
+    title: payload.position,
+    email: payload.hrEmail,
+    mobileNumber: payload.hrMobileNo,
+    careerPageUrl: payload.careerPageUrl,
+  },
+);
 export const createReferralContact = (payload: Record<string, unknown>) =>
   axiosClient.post(`${ADMIN_REFERRALS_API}/contacts`, payload);
 export const createReferralOpening = (payload: Record<string, unknown>) =>
