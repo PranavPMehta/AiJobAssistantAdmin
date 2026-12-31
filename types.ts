@@ -32,6 +32,8 @@ export interface User {
   rejectionReason?: string;
   isPremium: boolean;
   is_premium?: boolean;
+  loginDisabled: boolean;
+  login_disabled?: boolean;
 }
 
 export interface JobConnection {
@@ -104,6 +106,19 @@ export interface AiEngineerAcceleratorEnquiry {
   updated_at?: string | number[] | null;
 }
 
+export interface FdeEnquiry {
+  enquiry_id: string;
+  first_name: string;
+  last_name: string;
+  work_email: string;
+  phone_number: string;
+  current_role: string;
+  experience: string;
+  python_level: string;
+  created_at?: string | number[] | null;
+  updated_at?: string | number[] | null;
+}
+
 export interface PythonGenAiEnquiry {
   enquiry_id: string;
   first_name: string;
@@ -132,23 +147,6 @@ export interface CareerAuditBooking {
   updated_at?: string | number[] | null;
 }
 
-export interface ServiceInquiry {
-  inquiry_id: string;
-  service_id: string;
-  full_name: string;
-  email: string;
-  whatsapp_number: string;
-  target_role?: string | null;
-  target_company?: string | null;
-  job_url?: string | null;
-  experience?: string | null;
-  query_category?: string | null;
-  query?: string | null;
-  resume_path?: string | null;
-  created_at?: string | number[] | null;
-  updated_at?: string | number[] | null;
-}
-
 export type ViewState =
   | 'dashboard'
   | 'requests'
@@ -157,9 +155,6 @@ export type ViewState =
   | 'referral-community'
   | 'discovery-call-enquiries'
   | 'ai-engineer-accelerator-enquiries'
+  | 'fde-enquiries'
   | 'python-genai-enquiries'
-  | 'remote-jobs-inquiries'
-  | 'linkedin-cv-inquiries'
-  | 'product-referral-inquiries'
-  | 'interview-prep-inquiries'
   | 'career-audit-bookings';

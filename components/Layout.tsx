@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, LayoutDashboard, Users, UserPlus, LogOut, ShieldCheck, Briefcase, Phone, GraduationCap, CalendarCheck, Star, MessageSquareText, Cpu } from 'lucide-react';
+import { Menu, X, LayoutDashboard, Users, UserPlus, LogOut, ShieldCheck, Briefcase, Phone, GraduationCap, CalendarCheck, Star, Cpu, Code2 } from 'lucide-react';
 import { ViewState } from '../types';
 
 interface LayoutProps {
@@ -20,11 +20,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, currentView, onChangeV
     { id: 'referral-community', label: 'Referral Community', icon: Star },
     { id: 'discovery-call-enquiries', label: 'Discovery Call Forms', icon: Phone },
     { id: 'ai-engineer-accelerator-enquiries', label: 'AI Accelerator Forms', icon: GraduationCap },
+    { id: 'fde-enquiries', label: 'FDE Applications', icon: Code2 },
     { id: 'python-genai-enquiries', label: 'Python + GenAI Applications', icon: Cpu },
-    { id: 'remote-jobs-inquiries', label: 'Global Remote Jobs Inquiries', icon: MessageSquareText },
-    { id: 'linkedin-cv-inquiries', label: 'Resume & LinkedIn Inquiries', icon: MessageSquareText },
-    { id: 'product-referral-inquiries', label: 'Product Referral Inquiries', icon: MessageSquareText },
-    { id: 'interview-prep-inquiries', label: 'Interview Prep Inquiries', icon: MessageSquareText },
     { id: 'career-audit-bookings', label: 'Career Audit Bookings', icon: CalendarCheck },
   ];
 

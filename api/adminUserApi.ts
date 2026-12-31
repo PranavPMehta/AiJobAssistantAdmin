@@ -126,3 +126,14 @@ export const updateUserStatus = async (
 
   return (res as any)?.data ?? res;
 };
+
+export const updateUserLoginDisabled = async (
+  userId: string,
+  loginDisabled: boolean
+) => {
+  const res = await axiosClient.patch(`/admin/user/${userId}`, {
+    login_disabled: loginDisabled,
+  });
+
+  return (res as any)?.data ?? res;
+};

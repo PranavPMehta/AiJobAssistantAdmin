@@ -13,6 +13,7 @@ interface UserTableProps {
   onDeactivate?: (user: User) => void;
   onReactivate?: (user: User) => void;
   onTogglePremium?: (user: User, newValue: boolean) => void;
+  onToggleLoginDisabled?: (user: User, newValue: boolean) => void;
   isPendingView?: boolean;
 }
 
@@ -24,6 +25,7 @@ export const UserTable: React.FC<UserTableProps> = ({
   onDeactivate,
   onReactivate,
   onTogglePremium,
+  onToggleLoginDisabled,
   isPendingView
 }) => {
 
@@ -162,6 +164,10 @@ const data = rawData.filter(
                 Premium
               </th>
 
+              <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase">
+                Block Login
+              </th>
+
               <th className="px-6 py-4 text-right text-xs text-slate-400 uppercase">
                 Actions
               </th>
@@ -280,6 +286,27 @@ const data = rawData.filter(
       disabled={
         user.status === UserStatus.DEACTIVATED
       }
+    />
+
+  ) : (
+
+    <span className="text-slate-600 text-xs">-</span>
+
+  )}
+
+</td>
+
+                  {/* LOGIN ACCESS */}
+
+                  <td className="px-6 py-4">
+
+  {!isPendingView && user.status !== UserStatus.REJECTED ? (
+
+    <Toggle
+      checked={Boolean(user.loginDisabled ?? user.login_disabled ?? false)}
+      onChange={(val) => onToggleLoginDisabled?.(user, val)}
+      label={Boolean(user.loginDisabled ?? user.login_disabled) ? "Blocked" : "Allowed"}
+      disabled={user.status === UserStatus.DEACTIVATED}
     />
 
   ) : (

@@ -28,7 +28,9 @@ export const mapUserFromBackend = (u: any): User => {
     created_at: u.created_at ?? "",
     status: u.status ?? "Approved",
     isPremium: u.is_premium,
-    is_premium: u.is_premium
+    is_premium: u.is_premium,
+    loginDisabled: Boolean(u.login_disabled ?? u.loginDisabled ?? false),
+    login_disabled: Boolean(u.login_disabled ?? u.loginDisabled ?? false)
   };
 
 };

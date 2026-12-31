@@ -4,8 +4,8 @@ import { UserTable } from "./components/UserTable";
 import { JobTable } from "./components/JobTable";
 import { DiscoveryCallEnquiryTable } from "./components/DiscoveryCallEnquiryTable";
 import { AiEngineerAcceleratorEnquiryTable } from "./components/AiEngineerAcceleratorEnquiryTable";
+import { FdeEnquiryTable } from "./components/FdeEnquiryTable";
 import { CareerAuditBookingTable } from "./components/CareerAuditBookingTable";
-import { ServiceInquiryTable } from "./components/ServiceInquiryTable";
 import { PythonGenAiEnquiryTable } from "./components/PythonGenAiEnquiryTable";
 import { ReferralCommunityPage } from "./components/ReferralCommunityPage";
 import { Card, Button, Input } from "./components/UI";
@@ -13,7 +13,7 @@ import { UserFormModal } from "./components/UserFormModal";
 import { JobFormModal } from "./components/Modals";
 import{ApproveUserModal, RejectModal} from "./components/SignupRequests/ApproveUserModal";
 import { SignupRequestsPage } from "./components/SignupRequests/SignupRequestsPage";
-import { updateUserStatus } from "./api/adminUserApi";
+import { updateUserLoginDisabled, updateUserStatus } from "./api/adminUserApi";
 import * as XLSX from "xlsx";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -32,6 +32,7 @@ import { adminLogin as loginAdmin } from "./api/adminApi";
 import {
   getDiscoveryCallEnquiries,
   getAiEngineerAcceleratorEnquiries,
+  getFdeEnquiries,
   getCareerAuditBookings,
 } from "./api/adminEnquiryApi";
 import { getAllJobs, getJobStats } from "./api/adminJobApi";
@@ -445,6 +446,53 @@ const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
     XLSX.writeFile(workbook, `ai_engineer_accelerator_enquiries_${Date.now()}.xlsx`);
   };
 
+  const exportFdeEnquiriesCSV = async () => {
+    const enquiries = await getFdeEnquiries();
+    const headers = [
+      "ID", "First Name", "Last Name", "Work Email", "Phone",
+      "Current Role", "Experience", "Python Level", "Submitted", "Updated",
+    ];
+    const rows = enquiries.map((e) => [
+      e.enquiry_id,
+      e.first_name,
+      e.last_name,
+      e.work_email,
+      e.phone_number,
+      e.current_role,
+      e.experience,
+      e.python_level,
+      formatCreatedAt(e.created_at),
+      formatCreatedAt(e.updated_at),
+    ]);
+    const csv = "data:text/csv;charset=utf-8," + headers.join(",") + "\n" + rows.map((row) => row.join(",")).join("\n");
+    const link = document.createElement("a");
+    link.setAttribute("href", encodeURI(csv));
+    link.setAttribute("download", `fde_enquiries_${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const exportFdeEnquiriesExcel = async () => {
+    const enquiries = await getFdeEnquiries();
+    const data = enquiries.map((e) => ({
+      ID: e.enquiry_id,
+      FirstName: e.first_name,
+      LastName: e.last_name,
+      WorkEmail: e.work_email,
+      Phone: e.phone_number,
+      CurrentRole: e.current_role,
+      Experience: e.experience,
+      PythonLevel: e.python_level,
+      Submitted: formatCreatedAt(e.created_at),
+      Updated: formatCreatedAt(e.updated_at),
+    }));
+    const worksheet = XLSX.utils.json_to_sheet(data);
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, "FDE Applications");
+    XLSX.writeFile(workbook, `fde_enquiries_${Date.now()}.xlsx`);
+  };
+
   const exportCareerAuditBookingsCSV = async () => {
     const bookings = await getCareerAuditBookings();
 
@@ -598,6 +646,25 @@ const handleTogglePremium = async (user: User, value: boolean) => {
   );
 };
 
+const handleToggleLoginDisabled = async (user: User, value: boolean) => {
+  const id = user.id || user.userId || user.user_id;
+  if (!id) return;
+
+  try {
+    await updateUserLoginDisabled(id, value);
+    setUsers((prev) =>
+      prev.map((item) =>
+        (item.id || item.userId || item.user_id) === id
+          ? { ...item, loginDisabled: value, login_disabled: value }
+          : item
+      )
+    );
+  } catch (error) {
+    console.error("Failed to update user login access:", error);
+    alert("Failed to update login access. Please try again.");
+  }
+};
+
   /* ================= SAFE RESPONSE NORMALIZER ================= */
 
   const unwrap = (res: any) => {
@@ -741,6 +808,7 @@ const handleTogglePremium = async (user: User, value: boolean) => {
   onDeactivate={handleDeactivate}
   onReactivate={handleReactivate}
   onTogglePremium={handleTogglePremium}
+  onToggleLoginDisabled={handleToggleLoginDisabled}
   isPendingView={false}
 />
           </div>
@@ -866,51 +934,27 @@ const handleTogglePremium = async (user: User, value: boolean) => {
           </div>
         )}
 
-        {view === "remote-jobs-inquiries" && (
+        {view === "fde-enquiries" && (
           <div className="animate-fadeIn">
-            <div className="mb-6">
-              <h1 className="text-2xl font-bold text-white">Global Remote Jobs 1:1 Mentorship Inquiries</h1>
-              <p className="text-sm text-slate-500">
-                Global Remote Jobs mentorship submissions and uploaded resumes
-              </p>
-            </div>
-            <ServiceInquiryTable serviceIds={["remote-jobs"]} />
-          </div>
-        )}
+            <div className="flex flex-col items-start justify-between gap-4 mb-6 md:flex-row md:items-center">
+              <div>
+                <h1 className="text-2xl font-bold text-white">FDE Applications</h1>
+                <p className="text-sm text-slate-500">
+                  All Forward Deployed Engineer application submissions and lead details
+                </p>
+              </div>
 
-        {view === "linkedin-cv-inquiries" && (
-          <div className="animate-fadeIn">
-            <div className="mb-6">
-              <h1 className="text-2xl font-bold text-white">Resume &amp; LinkedIn Inquiries</h1>
-              <p className="text-sm text-slate-500">
-                Resume and LinkedIn profile review requests with uploaded CVs
-              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button onClick={exportFdeEnquiriesCSV} variant="secondary" icon={<Download size={16} />}>
+                  Export CSV
+                </Button>
+                <Button onClick={exportFdeEnquiriesExcel} variant="secondary" icon={<Download size={16} />}>
+                  Export Excel
+                </Button>
+              </div>
             </div>
-            <ServiceInquiryTable serviceIds={["linkedin-cv"]} />
-          </div>
-        )}
 
-        {view === "product-referral-inquiries" && (
-          <div className="animate-fadeIn">
-            <div className="mb-6">
-              <h1 className="text-2xl font-bold text-white">Product Referral 1:1 Review Inquiries</h1>
-              <p className="text-sm text-slate-500">
-                Product referral requests, target role details, and submitted resumes
-              </p>
-            </div>
-            <ServiceInquiryTable serviceIds={["product-referrals"]} />
-          </div>
-        )}
-
-        {view === "interview-prep-inquiries" && (
-          <div className="animate-fadeIn">
-            <div className="mb-6">
-              <h1 className="text-2xl font-bold text-white">Interview Prep 1:1 Mentorship Inquiries</h1>
-              <p className="text-sm text-slate-500">
-                Interview preparation requests, candidate details, and submitted resumes
-              </p>
-            </div>
-            <ServiceInquiryTable serviceIds={["interview-kit"]} />
+            <FdeEnquiryTable />
           </div>
         )}
 

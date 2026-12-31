@@ -3,8 +3,8 @@ import {
   AiEngineerAcceleratorEnquiry,
   CareerAuditBooking,
   DiscoveryCallEnquiry,
+  FdeEnquiry,
   PythonGenAiEnquiry,
-  ServiceInquiry,
 } from "../types";
 
 const getEnquiriesFromResponse = <T>(res: unknown): T[] => {
@@ -76,6 +76,15 @@ export const deleteAiEngineerAcceleratorEnquiry = async (
   await axiosClient.delete(`/api/admin/enquiries/ai-engineer-accelerator/${enquiryId}`);
 };
 
+export const getFdeEnquiries = async (): Promise<FdeEnquiry[]> => {
+  const res = await axiosClient.get("/api/admin/enquiries/fde");
+  return getEnquiriesFromResponse<FdeEnquiry>(res);
+};
+
+export const deleteFdeEnquiry = async (enquiryId: string): Promise<void> => {
+  await axiosClient.delete(`/api/admin/enquiries/fde/${enquiryId}`);
+};
+
 export const getPythonGenAiEnquiries = async (): Promise<PythonGenAiEnquiry[]> => {
   const res = await axiosClient.get("/api/admin/enquiries/python-genai");
   return getEnquiriesFromResponse<PythonGenAiEnquiry>(res);
@@ -87,23 +96,6 @@ export const deletePythonGenAiEnquiry = async (enquiryId: string): Promise<void>
 
 export const downloadPythonGenAiResume = async (enquiryId: string): Promise<Blob> => {
   return axiosClient.get(`/api/admin/enquiries/python-genai/${enquiryId}/resume`, {
-    responseType: "blob",
-  });
-};
-
-export const getServiceInquiries = async (): Promise<ServiceInquiry[]> => {
-  const res = await axiosClient.get("/api/admin/services/inquiries");
-  return getEnquiriesFromResponse<ServiceInquiry>(res);
-};
-
-export const deleteServiceInquiry = async (inquiryId: string): Promise<void> => {
-  await axiosClient.delete(`/api/admin/services/inquiries/${inquiryId}`);
-};
-
-export const downloadServiceInquiryResume = async (
-  inquiryId: string
-): Promise<Blob> => {
-  return axiosClient.get(`/api/admin/services/inquiries/${inquiryId}/resume`, {
     responseType: "blob",
   });
 };
